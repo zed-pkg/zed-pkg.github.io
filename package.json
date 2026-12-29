@@ -19,7 +19,7 @@
     "prebuild": "npm run lint:ores"
   },
   "dependencies": {
-    "astro": "7.3.1"
+    "astro": "7.5.4"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.10",
@@ -32,5 +32,10 @@
       "typescript-eslint": ">=8 (optional; without it .ts files are skipped)"
     },
     "install": "npm i -g eslint typescript-eslint"
+  },
+  "overrides": {
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
   }
 }
