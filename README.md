@@ -11,7 +11,7 @@ The public host contract is intentionally split by responsibility:
 - `zpkg.net` is this human-facing site;
 - `registry.zpkg.net` serves package metadata and accepts publishes;
 - `cdn.zpkg.net` serves immutable artifact bytes; and
-- `auth.zpkg.net` is the account page: GitHub sign-in, orgs and tokens.
+- `app.zpkg.net` is the website for managing packages: GitHub sign-in, packages, orgs and tokens.
 
 Availability and promotion are governed by the organization [public registry
 reliability contract](https://github.com/zed-pkg/.github/blob/main/docs/PUBLIC_REGISTRY_RELIABILITY.md).
@@ -45,8 +45,8 @@ npm run build    # static output in dist/
 
 ## Public claim contract
 
-Account links go to `auth.zpkg.net`. This site has no sign-in form, makes no
-request to the account page and never receives a token.
+Account links go to `app.zpkg.net`. This site has no sign-in form, makes no
+request to it and never receives a token.
 
 `npm run check` uses pinned Astro/TypeScript checks. It runs in the public site
 contract workflow before the build, with `npm run test:unit`.

@@ -11,7 +11,7 @@ from playwright.sync_api import BrowserContext, Page, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 RESULTS = ROOT / "build" / "site-contract-results"
-SIGN_IN_URL = "https://auth.zpkg.net/"
+SIGN_IN_URL = "https://app.zpkg.net/"
 EXPECTED_REPOS = {
     "zed-cli",
     "zed-interfaces",
