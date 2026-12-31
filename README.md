@@ -9,11 +9,9 @@ Zed supplements ecosystem-native package managers; it does not replace them.
 The public host contract is intentionally split by responsibility:
 
 - `zpkg.net` is this human-facing site;
-- `api.zpkg.net` owns authenticated package and control-plane writes;
-- `registry.zpkg.net` serves public package and version metadata reads;
-- `cdn.zpkg.net` serves immutable artifact bytes;
-- `app.zpkg.net` is the canonical authenticated browser UI; and
-- `user.zpkg.net`, when enabled, is a permanent redirect to `app.zpkg.net`.
+- `registry.zpkg.net` serves package metadata and accepts publishes;
+- `cdn.zpkg.net` serves immutable artifact bytes; and
+- `auth.zpkg.net` is the account page: GitHub sign-in, orgs and tokens.
 
 Availability and promotion are governed by the organization [public registry
 reliability contract](https://github.com/zed-pkg/.github/blob/main/docs/PUBLIC_REGISTRY_RELIABILITY.md).
@@ -47,14 +45,11 @@ npm run build    # static output in dist/
 
 ## Public claim contract
 
-Account links, the deployment promotion gate, realm boundaries, and the bounded
-session-hint state machine are documented in [account rollout](docs/account-rollout.md).
-The public account page is available before hosted sign-in is promoted; its
-rollout notice must not be removed without deployed end-to-end evidence.
+Account links go to `auth.zpkg.net`. This site has no sign-in form, makes no
+request to the account page and never receives a token.
 
-`npm run check` uses pinned Astro/TypeScript checks (including the exhaustive
-JavaScript state map), and `npm run test:unit` checks presentation and parsing
-invariants. Both run in the public site contract workflow before the build.
+`npm run check` uses pinned Astro/TypeScript checks. It runs in the public site
+contract workflow before the build, with `npm run test:unit`.
 
 The homepage highlights eleven core zed-pkg repositories, the reviewed
 ten-language SDK matrix, and the credential-free release-plan review flow.

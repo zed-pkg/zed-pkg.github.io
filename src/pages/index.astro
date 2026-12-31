@@ -26,9 +26,9 @@ const repos = [
         Zed supplements ecosystem-native package managers; it does not replace them.
         It coordinates packages backed by the version-control servers you
         already use - git, hg, jj and friends, on any forge. Authors publish
-        lean, tag-verified package metadata through
-        <code>api.zpkg.net</code>; public version metadata is read from
-        <a href="https://registry.zpkg.net">registry.zpkg.net</a>; and immutable
+        lean, tag-verified packages to
+        <a href="https://registry.zpkg.net">registry.zpkg.net</a>, which also serves
+        public version metadata; and immutable
         artifact bytes are downloaded from
         <a href="https://cdn.zpkg.net">cdn.zpkg.net</a>. Your backing
         repo remains the provenance source. Consumers get one shared
@@ -55,7 +55,7 @@ fetched 412 KiB <span class="c">(pruned artifact, not a clone)</span>
 <span class="b">verified</span> git tag v0.3.0 at HEAD
 packed 96 KiB <span class="c">(38 files - 27 excluded: tests, ci, readme)</span>
 published acme/http-kit@0.3.0
-  <span class="c">metadata -&gt; https://api.zpkg.net</span>
+  <span class="c">metadata -&gt; https://registry.zpkg.net</span>
   <span class="c">artifact -&gt; https://cdn.zpkg.net</span></pre>
     </div>
   </header>

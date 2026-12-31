@@ -1,12 +1,12 @@
 ---
 import MarketingPage from "../../layouts/MarketingPage.astro";
 import AccountJourneys from "../../components/AccountJourneys.astro";
-import { HOSTED_ONBOARDING_ENABLED } from "../../lib/account-links";
+import { SIGN_IN_URL } from "../../lib/account-links";
 ---
 
 <MarketingPage
   title="zed-pkg accounts — individuals and organizations"
-  description="Choose an individual or organization workspace, understand team membership, and follow the hosted-account rollout without sharing credentials."
+  description="Sign in with GitHub to claim an org name, create tokens and publish packages. Installing public packages needs no account."
   eyebrow="One tool. Your own way to work."
   heading="Start solo. Build together."
   intro="Keep a small project simple, or give your team a shared home for packages. Choose how you want to work; your identity stays yours in either path."
@@ -17,17 +17,7 @@ import { HOSTED_ONBOARDING_ENABLED } from "../../lib/account-links";
 
   <section class="page-section" aria-labelledby="account-options">
     <div class="wrap">
-      <h2 id="account-options">An account for you. A workspace for your work.</h2>
-      {!HOSTED_ONBOARDING_ENABLED && (
-        <aside class="callout" id="account-rollout" data-account-rollout="pending-deployment">
-          <strong>Hosted account setup is not available yet.</strong>
-          <p>
-            The individual and organization flows are being rolled out. Their sign-in
-            controls stay inactive until the hosted customer application is verified.
-            You can use the CLI and public guides in the meantime.
-          </p>
-        </aside>
-      )}
+      <h2 id="account-options">An account for you. A name for your packages.</h2>
       <AccountJourneys detailed />
     </div>
   </section>
@@ -38,29 +28,27 @@ import { HOSTED_ONBOARDING_ENABLED } from "../../lib/account-links";
       <div class="page-grid three">
         <article class="page-card">
           <span class="status-pill">01 · Your identity</span>
-          <h3>A private sign-in handoff</h3>
+          <h3>GitHub confirms who you are</h3>
           <p>
-            Authentication belongs to the customer application and Shared Auth.
-            This marketing site never asks for your password, receives a sign-in
-            token, or stores your workspace membership.
+            Sign-in happens at <a href={SIGN_IN_URL}>auth.zpkg.net</a>, which reads
+            only your public GitHub name and id. This site never asks for a password
+            and never receives a token.
           </p>
         </article>
         <article class="page-card">
-          <span class="status-pill">02 · Your workspace</span>
-          <h3>Choose where you belong</h3>
+          <span class="status-pill">02 · Your token</span>
+          <h3>Connect the CLI</h3>
           <p>
-            The application checks your existing memberships. Choose a workspace
-            explicitly, create one if appropriate, or ask your organization owner
-            to grant membership. Signing in does not automatically join a team.
+            Create a token, choose what it may do and how long it lasts, then run
+            <code>zed auth import-token</code>. The token is shown only once.
           </p>
         </article>
         <article class="page-card">
           <span class="status-pill">03 · Your packages</span>
-          <h3>Work within your permissions</h3>
+          <h3>Claim a name and publish</h3>
           <p>
-            Zed checks product roles before allowing package or membership changes.
-            Organization owners manage their own workspaces; they do not receive
-            access to the separate platform-administration system.
+            Run <code>zed org claim NAME</code> to claim an org. The registry checks
+            that you belong to the org before it accepts a new version.
           </p>
         </article>
       </div>
@@ -68,7 +56,7 @@ import { HOSTED_ONBOARDING_ENABLED } from "../../lib/account-links";
         <strong>Just trying Zed?</strong>
         <p>
           Start with the <a href="/getting-started/">CLI walkthrough</a> and public
-          packages. You do not need to create a company workspace just to explore.
+          packages. You do not need an account just to install packages.
           For a registry you operate yourself, see <a href="/self-hosting/">self-hosting</a>.
         </p>
       </div>

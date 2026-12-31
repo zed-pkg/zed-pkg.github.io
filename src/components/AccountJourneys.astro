@@ -1,5 +1,5 @@
 ---
-import { accountJourneys, HOSTED_ONBOARDING_ENABLED } from "../lib/account-links";
+import { accountJourneys, SIGN_IN_URL } from "../lib/account-links";
 
 interface Props {
   detailed?: boolean;
@@ -26,20 +26,9 @@ const { detailed = false } = Astro.props;
             {journey.id === "individual" ? "Explore individual setup" : "Explore team setup"}
             <span aria-hidden="true">→</span>
           </a>
-        ) : HOSTED_ONBOARDING_ENABLED ? (
-          <>
-            <a class="btn primary" data-journey-sign-in href={journey.signInHref}>
-              {journey.signInLabel}
-            </a>
-            <a class="journey-secondary" data-journey-setup href={journey.setupHref}>
-              {journey.setupLabel}
-            </a>
-          </>
         ) : (
           <>
-            <span class="journey-pending" data-journey-pending aria-describedby="account-rollout">
-              {journey.signInLabel} · rollout pending
-            </span>
+            <a class="btn primary" data-journey-sign-in href={SIGN_IN_URL}>Sign in with GitHub</a>
             <a class="journey-secondary" href="/getting-started/">Get started with the CLI →</a>
           </>
         )}
@@ -124,14 +113,6 @@ const { detailed = false } = Astro.props;
     text-underline-offset: .25em;
     text-decoration: underline;
     font-size: .9rem;
-  }
-
-  .journey-pending {
-    padding: 12px 14px;
-    border: 1px dashed var(--border);
-    border-radius: 8px;
-    color: var(--muted);
-    font-size: .85rem;
   }
 
   a:focus-visible {
