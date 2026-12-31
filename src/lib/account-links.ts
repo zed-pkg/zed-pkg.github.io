@@ -1,40 +1,27 @@
-// These are customer-app routes, not authentication or membership decisions.
-// Contract: zed-web-server.rs@0251593, src/views/onboarding.rs. The /login and
-// /signup aliases currently discard return_to; use the canonical PKCE entry.
-export const APP_ORIGIN = "https://app.zpkg.net";
-
-// Promote only after docs/account-rollout.md is satisfied against the deployed
-// customer app. A merged source change is not evidence of a live login service.
-export const HOSTED_ONBOARDING_ENABLED = false;
+// Accounts live here: GitHub sign-in, orgs and tokens. The page is the
+// `accounts` Worker in zed-infra.
+export const SIGN_IN_URL = "https://auth.zpkg.net/";
 
 export const accountJourneys = [
   {
     id: "individual",
     title: "For individuals",
     audience: "Your next project",
-    description: "Explore packages on your own, then set up a personal namespace when you want to publish.",
-    signInLabel: "Individual sign-in",
-    setupLabel: "Continue individual setup",
-    signInHref: `${APP_ORIGIN}/auth/sign-in?return_to=%2Fonboarding%2Findividual`,
-    setupHref: `${APP_ORIGIN}/onboarding/individual`,
+    description: "Install packages without an account. Sign in when you want to publish your own.",
     details: [
-      "Use your own identity; no shared team credentials.",
-      "A personal publishing namespace is optional.",
-      "Trying the CLI does not require creating a hosted workspace.",
+      "Sign in with GitHub. There is no password to create.",
+      "Claim an org name with the CLI before you publish.",
+      "Make a token for each computer, and revoke it at any time.",
     ],
   },
   {
     id: "organization",
     title: "For organizations",
     audience: "A place for your team",
-    description: "Create or choose a workspace for company packages, with a separate identity and explicit membership for each person.",
-    signInLabel: "Organization sign-in",
-    setupLabel: "Continue organization setup",
-    signInHref: `${APP_ORIGIN}/auth/sign-in?return_to=%2Fonboarding%2Forganization`,
-    setupHref: `${APP_ORIGIN}/onboarding/organization`,
+    description: "Claim your organization's name and publish its packages under it.",
     details: [
-      "Workspace owners manage product membership and roles.",
-      "An existing employee needs membership granted by a workspace owner.",
+      "The person who claims an org owns it. Adding other members is not available yet.",
+      "Give CI a token that works for one org only and expires.",
       "A company email domain alone never grants access.",
     ],
   },

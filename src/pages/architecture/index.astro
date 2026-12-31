@@ -27,16 +27,12 @@ import MarketingPage from "../../layouts/MarketingPage.astro";
           <span>Static marketing, public explanations, and links into product surfaces.</span>
         </article>
         <article class="service-node">
-          <strong>app.zpkg.net</strong>
-          <span>Account-aware web UI backed by the Rust MASH web server.</span>
-        </article>
-        <article class="service-node">
-          <strong>api.zpkg.net</strong>
-          <span>Authenticated publication and other state-changing registry operations.</span>
+          <strong>auth.zpkg.net</strong>
+          <span>GitHub sign-in, your orgs, and the tokens the CLI uses.</span>
         </article>
         <article class="service-node">
           <strong>registry.zpkg.net</strong>
-          <span>Public package and version metadata reads, including bounded edge fallback.</span>
+          <span>Package metadata, publishing with a token, and org claims.</span>
         </article>
       </div>
       <div class="service-flow">
@@ -101,7 +97,7 @@ import MarketingPage from "../../layouts/MarketingPage.astro";
         <tbody>
           <tr>
             <td>Publish metadata or mutate state</td>
-            <td><code>api.zpkg.net</code> / registry origin</td>
+            <td><code>registry.zpkg.net</code>, with a token</td>
             <td>Fail closed at the edge; supported forge mirrors are written by the CLI, not by a public proxy.</td>
           </tr>
           <tr>

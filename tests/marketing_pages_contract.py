@@ -51,7 +51,6 @@ class Links(HTMLParser):
         self.hrefs: list[str] = []
         self.ids: set[str] = set()
         self.journey_signins: list[str] = []
-        self.journey_setups: list[str] = []
         self.feed(html)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -66,8 +65,6 @@ class Links(HTMLParser):
             self.hrefs.append(href)
             if "data-journey-sign-in" in fields:
                 self.journey_signins.append(href)
-            if "data-journey-setup" in fields:
-                self.journey_setups.append(href)
 
 
 def account_and_link_contract() -> None:
@@ -90,20 +87,9 @@ def account_and_link_contract() -> None:
     links = parsed["/account/"]
     assert {"individual", "organization"} <= links.ids
     assert "company email domain alone never grants access" in account
-    assert "separate platform-administration system" in account
+    assert "Adding other members is not available yet" in account
     assert "<form" not in account
-    if 'data-account-rollout="pending-deployment"' in account:
-        assert not links.journey_signins and not links.journey_setups
-        assert account.count("data-journey-pending") == 2
-    else:
-        assert sorted(links.journey_signins) == [
-            f"https://app.zpkg.net/auth/sign-in?return_to=%2Fonboarding%2F{journey}"
-            for journey in ("individual", "organization")
-        ]
-        assert sorted(links.journey_setups) == [
-            f"https://app.zpkg.net/onboarding/{journey}"
-            for journey in ("individual", "organization")
-        ]
+    assert links.journey_signins == ["https://auth.zpkg.net/"] * 2
 
 
 def page_html(slug: str) -> str:
@@ -125,7 +111,8 @@ def main() -> None:
         assert f'<link rel="canonical" href="{canonical}">' in html, slug
         assert f'<meta property="og:url" content="{canonical}">' in html, slug
         assert '<meta name="description"' in html, slug
-        assert '<script type="module" src="/account-session.js"></script>' in html, slug
+        assert "account-session" not in html, slug
+        assert "app.zpkg.net" not in html, slug
         assert 'role="group" aria-label="Account"' in html, slug
         for href in NAV_LINKS:
             assert f'href="{href}"' in html, (slug, href)
@@ -143,8 +130,7 @@ def main() -> None:
     architecture = page_html("architecture")
     for hostname in (
         "zpkg.net",
-        "app.zpkg.net",
-        "api.zpkg.net",
+        "auth.zpkg.net",
         "registry.zpkg.net",
         "cdn.zpkg.net",
     ):

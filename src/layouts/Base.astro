@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import "../styles/mobile-hardening.css";
 import AnnouncementBar from "../components/AnnouncementBar.astro";
-import { APP_ORIGIN } from "../lib/account-links";
+import { SIGN_IN_URL } from "../lib/account-links";
 
 interface Props {
   title?: string;
@@ -19,10 +19,6 @@ const {
 const SITE_ORIGIN = "https://zpkg.net";
 const canonicalUrl = new URL(canonicalPath, SITE_ORIGIN).toString();
 
-// Public content stays on zpkg.net. Authentication and account data terminate
-// at the Rust MASH web server on the product origin.
-const LOGIN_URL = `${APP_ORIGIN}/login`;
-const DASHBOARD_URL = `${APP_ORIGIN}/dashboard`;
 const contentSecurityPolicy = [
   "default-src 'self'",
   "base-uri 'none'",
@@ -31,7 +27,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "img-src 'self' data:",
-  `connect-src 'self' ${APP_ORIGIN}`,
+  "connect-src 'self'",
   "frame-src 'none'",
   "manifest-src 'self'",
   "form-action 'self'",
@@ -39,7 +35,7 @@ const contentSecurityPolicy = [
 ---
 
 <!doctype html>
-<html lang="en" data-account-origin={APP_ORIGIN} data-account-state="unknown">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -56,7 +52,6 @@ const contentSecurityPolicy = [
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="zed-pkg" />
     <meta name="twitter:card" content="summary" />
-    <script is:inline type="module" src="/account-session.js"></script>
   </head>
   <body>
     <AnnouncementBar
@@ -80,15 +75,13 @@ const contentSecurityPolicy = [
           <a href="/self-hosting/">Self-host</a>
           <a href="https://github.com/zed-pkg">GitHub</a>
         </div>
-        <div class="account-links" role="group" aria-label="Account" aria-live="polite">
+        <div class="account-links" role="group" aria-label="Account">
           <a
             class="account-link account-dashboard"
-            href="/account/"
+            href={SIGN_IN_URL}
             data-account-primary
-            data-login-href={LOGIN_URL}
-            data-dashboard-href={DASHBOARD_URL}
           >
-            Account
+            Sign in
           </a>
           <a
             class="account-link account-signup"
@@ -111,7 +104,7 @@ const contentSecurityPolicy = [
           <a href="/self-hosting/">Self-host</a>
           <a href="/account/#individual">Individuals</a>
           <a href="/account/#organization">Organizations</a>
-          <a href={APP_ORIGIN}>app.zpkg.net</a>
+          <a href={SIGN_IN_URL}>Sign in</a>
           <a href="https://github.com/zed-pkg">GitHub</a>
         </div>
       </div>
@@ -177,10 +170,6 @@ const contentSecurityPolicy = [
   .account-link:focus-visible {
     outline: 3px solid rgba(143, 211, 244, .38);
     outline-offset: 2px;
-  }
-
-  [data-account-signup][hidden] {
-    display: none;
   }
 
   @media (max-width: 1040px) {
