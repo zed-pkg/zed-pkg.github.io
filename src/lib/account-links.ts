@@ -1,6 +1,6 @@
-// Accounts live here: GitHub sign-in, orgs and tokens. The page is the
-// `accounts` Worker in zed-infra.
-export const SIGN_IN_URL = "https://auth.zpkg.net/";
+// People manage their packages, orgs and tokens here. It is the `accounts`
+// Worker in zed-infra.
+export const SIGN_IN_URL = "https://app.zpkg.net/";
 
 export const accountJourneys = [
   {
@@ -10,7 +10,7 @@ export const accountJourneys = [
     description: "Install packages without an account. Sign in when you want to publish your own.",
     details: [
       "Sign in with GitHub. There is no password to create.",
-      "Claim an org name with the CLI before you publish.",
+      "Claim an org name on the website or with the CLI before you publish.",
       "Make a token for each computer, and revoke it at any time.",
     ],
   },

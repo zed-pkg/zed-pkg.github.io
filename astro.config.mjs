@@ -9,7 +9,7 @@ export default defineConfig({
   integrations: [
     oresWasmLoader({
       appId: "zed-pkg",
-      triggerSelector: 'a[href="/account/"],a[href^="https://auth.zpkg.net"]',
+      triggerSelector: 'a[href="/account/"],a[href^="https://app.zpkg.net"]',
     }),
   ],
 });

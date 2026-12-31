@@ -89,7 +89,7 @@ def account_and_link_contract() -> None:
     assert "company email domain alone never grants access" in account
     assert "Adding other members is not available yet" in account
     assert "<form" not in account
-    assert links.journey_signins == ["https://auth.zpkg.net/"] * 2
+    assert links.journey_signins == ["https://app.zpkg.net/"] * 2
 
 
 def page_html(slug: str) -> str:
@@ -112,7 +112,7 @@ def main() -> None:
         assert f'<meta property="og:url" content="{canonical}">' in html, slug
         assert '<meta name="description"' in html, slug
         assert "account-session" not in html, slug
-        assert "app.zpkg.net" not in html, slug
+        assert "auth.zpkg.net" not in html, slug
         assert 'role="group" aria-label="Account"' in html, slug
         for href in NAV_LINKS:
             assert f'href="{href}"' in html, (slug, href)
@@ -130,7 +130,7 @@ def main() -> None:
     architecture = page_html("architecture")
     for hostname in (
         "zpkg.net",
-        "auth.zpkg.net",
+        "app.zpkg.net",
         "registry.zpkg.net",
         "cdn.zpkg.net",
     ):
