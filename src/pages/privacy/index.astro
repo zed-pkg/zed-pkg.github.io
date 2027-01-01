@@ -14,8 +14,8 @@ import MarketingPage from "../../layouts/MarketingPage.astro";
     <div class="wrap">
       <h2>When you sign in</h2>
       <p class="section-intro">
-        You can sign in with GitHub, and with Google, GitLab or Atlassian where
-        they are offered. We use what they tell us only to recognize you and
+        You can sign in with GitHub, and with GitLab, Bitbucket, Atlassian,
+        Google or Hugging Face where they are offered. We use what they tell us only to recognize you and
         to show whose account it is.
       </p>
       <table class="decision-table">
@@ -29,9 +29,9 @@ import MarketingPage from "../../layouts/MarketingPage.astro";
             <td>To recognize you at the next sign-in</td>
           </tr>
           <tr>
-            <td>Your email address</td>
-            <td>Only a SHA-256 hash, and only if the service has verified the address</td>
-            <td>So that the same address leads to the same account</td>
+            <td>Your email addresses. GitHub and Bitbucket can tell us several</td>
+            <td>Those that the service has verified. We update them at each sign-in</td>
+            <td>To find the accounts that belong to you, and to show you the addresses in your account</td>
           </tr>
           <tr>
             <td>Access to your profile</td>
@@ -56,6 +56,9 @@ import MarketingPage from "../../layouts/MarketingPage.astro";
     <div class="wrap">
       <h2>What else we store</h2>
       <ul>
+        <li>Your username, your avatar, the email addresses you add yourself, and which one is your primary address.</li>
+        <li>What we need to check your authenticator app: its secret, encrypted, and your recovery codes, only as hashes.</li>
+        <li>Your passkeys: the public key, the name you gave it, and when you added and last used it. Your fingerprint, face and PIN stay on your device, and so does the private key.</li>
         <li>The organizations you belong to, your role, and the domain that proved an organization's name.</li>
         <li>Your access tokens and sessions, only as hashes. A session ends after 14 days.</li>
         <li>A log of changes, such as publishing a version or claiming an organization, with the account that made them.</li>
@@ -72,15 +75,33 @@ import MarketingPage from "../../layouts/MarketingPage.astro";
     <div class="wrap">
       <h2>Cookies and technical data</h2>
       <p>
-        app.zpkg.net sets two cookies, both needed to sign in: one for the ten
-        minutes a sign-in may take, and one that keeps you signed in. zpkg.net
-        remembers in your browser that you closed an announcement.
+        app.zpkg.net sets cookies that are needed to sign in: one for the ten
+        minutes a sign-in may take, and one that keeps you signed in. If you
+        have no account yet, or can choose between several, another one leads to what the service told us
+        about you: your name and id there, and your email addresses.
+        We use that to offer you an account. It is valid for ten minutes, and
+        we delete it when you have decided or when a later sign-up begins.
+        zpkg.net remembers in your browser that you closed an announcement.
+      </p>
+      <p>
+        After you sign in, your browser also remembers your name, your email
+        address and the service you used, to show them on the sign-in page next
+        time. They stay in its local storage, also after you sign out, until
+        you choose &ldquo;Forget me on this browser&rdquo; there. One more
+        cookie brings them to your browser and is removed right away, or after
+        five minutes at most. We do not store them on our servers this way.
       </p>
       <p>
         Our services run on Cloudflare, and zpkg.net on GitHub Pages. Both
         process your IP address and technical details of each request to
         deliver and protect the service. We use the address to limit how many
         requests one visitor can make.
+      </p>
+      <p>
+        When a program such as zed asks for a token that you allow in the
+        browser, we keep a SHA-256 hash of the network address it asks from, to
+        limit how many requests one network can have open. A request ends after
+        ten minutes, and we delete it within about an hour after that.
       </p>
     </div>
   </section>
@@ -102,7 +123,7 @@ import MarketingPage from "../../layouts/MarketingPage.astro";
       </p>
       <p>
         If this policy changes, the new version appears on this page. Last
-        changed on December 31, 2026.
+        changed on January 1, 2027.
       </p>
     </div>
   </section>

@@ -41,9 +41,18 @@ PAGES = {
         "zed-pkg end-user license agreement",
         "The terms for using zed-pkg.",
     ),
+    "terms-of-service": (
+        "zed-pkg terms of service",
+        "The terms for using our service.",
+    ),
+    "contact": (
+        "Contact zed-pkg",
+        "Get help, or tell us something.",
+    ),
 }
 
 NAV_LINKS = (
+    "https://app.zpkg.net/packages",
     "/getting-started/",
     "/architecture/",
     "/reliability/",
