@@ -27,7 +27,8 @@ env:
 
 jobs:
   real-web:
-    runs-on: ubuntu-latest
+    # This Playwright has no Chromium for the newer Ubuntu of ubuntu-latest.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Check out the site
