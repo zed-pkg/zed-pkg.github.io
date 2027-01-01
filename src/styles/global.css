@@ -140,6 +140,14 @@ nav {
   color: var(--orange);
 }
 
+.hero p.tagline {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.45;
+  max-width: 34rem;
+  margin-bottom: 14px;
+}
+
 .hero p.lede {
   color: var(--muted);
   font-size: 1.06rem;
