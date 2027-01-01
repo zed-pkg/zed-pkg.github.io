@@ -33,6 +33,10 @@ PAGES = {
         "Self-host zed-pkg",
         "Run the registry where your packages live.",
     ),
+    "privacy": (
+        "zed-pkg privacy policy",
+        "What we keep, and why.",
+    ),
 }
 
 NAV_LINKS = (

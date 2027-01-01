@@ -20,7 +20,8 @@ planned public name appears here.
 
 The public information architecture has dedicated guides at
 `/getting-started/`, `/architecture/`, `/reliability/`, `/security/`, and
-`/self-hosting/`, plus individual and organization journeys at `/account/`.
+`/self-hosting/`, individual and organization journeys at `/account/`, and the
+privacy policy at `/privacy/`.
 Route-specific canonical metadata and the generated sitemap
 are checked during the production build.
 
