@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import "../styles/mobile-hardening.css";
 import AnnouncementBar from "../components/AnnouncementBar.astro";
-import { SIGN_IN_URL } from "../lib/account-links";
+import { PACKAGES_URL, SIGN_IN_URL } from "../lib/account-links";
 
 interface Props {
   title?: string;
@@ -68,6 +68,7 @@ const contentSecurityPolicy = [
           <span>zed<span class="accent">-pkg</span></span>
         </a>
         <div class="nav-links site-links" aria-label="Primary navigation">
+          <a href={PACKAGES_URL}>Packages</a>
           <a href="/getting-started/">Get started</a>
           <a href="/architecture/">Architecture</a>
           <a href="/reliability/">Reliability</a>
@@ -99,6 +100,7 @@ const contentSecurityPolicy = [
         <img src="/logo-mark.svg" alt="zed-pkg" />
         <span>(c) 2026 zed-pkg contributors - MIT - built in Rust</span>
         <div class="links">
+          <a href={PACKAGES_URL}>Packages</a>
           <a href="/getting-started/">Get started</a>
           <a href="/reliability/">Reliability</a>
           <a href="/self-hosting/">Self-host</a>

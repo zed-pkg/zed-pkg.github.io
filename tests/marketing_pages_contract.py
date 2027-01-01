@@ -44,6 +44,7 @@ PAGES = {
 }
 
 NAV_LINKS = (
+    "https://app.zpkg.net/packages",
     "/getting-started/",
     "/architecture/",
     "/reliability/",
