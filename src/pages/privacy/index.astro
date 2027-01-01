@@ -57,9 +57,11 @@ import MarketingPage from "../../layouts/MarketingPage.astro";
       <h2>What else we store</h2>
       <ul>
         <li>Your username, your avatar, the email addresses you add yourself, and which one is your primary address.</li>
+        <li>Addresses that one of your services has verified but that you have not added to your account, and since when. They are listed under "Account" as "Not used yet".</li>
         <li>What we need to check your authenticator app: its secret, encrypted, and your recovery codes, only as hashes.</li>
         <li>Your passkeys: the public key, the name you gave it, and when you added and last used it. Your fingerprint, face and PIN stay on your device, and so does the private key.</li>
         <li>The organizations you belong to, your role, and the domain that proved an organization's name.</li>
+        <li>The public keys that an organization signs its packages with, and who added them.</li>
         <li>Your access tokens and sessions, only as hashes. A session ends after 14 days.</li>
         <li>A log of changes, such as publishing a version or claiming an organization, with the account that made them.</li>
         <li>Packages you publish. Their files, description and repository address are public, and copies are kept elsewhere, such as in GitHub releases.</li>
