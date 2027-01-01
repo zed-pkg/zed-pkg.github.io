@@ -1,0 +1,57 @@
+---
+import MarketingPage from "../../layouts/MarketingPage.astro";
+
+const EMAIL = "alex@atto-lang.org";
+---
+
+<MarketingPage
+  title="Contact zed-pkg"
+  description="How to reach the people who run zpkg.net: help with accounts and sign-in, reports about a package, security problems and questions about your data."
+  eyebrow="Contact"
+  heading="Get help, or tell us something."
+  intro="We run zpkg.net, app.zpkg.net and the public registry. Write to us by email, or open an issue if others may benefit from the answer."
+  canonicalPath="/contact/"
+>
+  <a class="btn primary" slot="actions" href={`mailto:${EMAIL}`}>Email {EMAIL}</a>
+
+  <section class="page-section">
+    <div class="wrap">
+      <h2>By email</h2>
+      <p>
+        Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> about anything that
+        should stay private:
+      </p>
+      <ul class="prose-list">
+        <li>Problems with signing in, including with GitHub, GitLab, Bitbucket, Atlassian or Google.</li>
+        <li>Seeing, correcting or deleting your account data. Our <a href="/privacy/">privacy policy</a> says what we keep.</li>
+        <li>An organization name that belongs to you, or a package that breaks our <a href="/terms-of-service/">terms</a>.</li>
+      </ul>
+      <p>
+        Please name your account, organization or package. Never send us a
+        password or an access token.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="wrap">
+      <h2>In public</h2>
+      <ul class="prose-list">
+        <li>The website, accounts and the registry: <a href="https://github.com/zed-pkg/zed-infra/issues">open an issue in zed-infra</a>.</li>
+        <li>The <code>zed</code> command line tool: <a href="https://github.com/zed-pkg/zed-cli/issues">open an issue in zed-cli</a>.</li>
+      </ul>
+      <p>Everybody can read these issues, so leave out private details.</p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="wrap">
+      <h2>Security problems</h2>
+      <p>
+        Please do not describe a vulnerability in a public issue. Email us, or
+        follow our
+        <a href="https://github.com/zed-pkg/zed-pkg.github.io/blob/main/SECURITY.md">security policy</a>.
+      </p>
+    </div>
+  </section>
+</MarketingPage>

@@ -21,7 +21,9 @@ planned public name appears here.
 The public information architecture has dedicated guides at
 `/getting-started/`, `/architecture/`, `/reliability/`, `/security/`, and
 `/self-hosting/`, individual and organization journeys at `/account/`, the
-privacy policy at `/privacy/`, and the end-user license agreement at `/eula/`.
+privacy policy at `/privacy/`, the end-user license agreement at `/eula/`, the same
+text as terms of service at `/terms-of-service/`, and contact details at `/contact/`.
+The Atlassian app listing links to the last two and to `/privacy/`.
 Route-specific canonical metadata and the generated sitemap
 are checked during the production build.
 
