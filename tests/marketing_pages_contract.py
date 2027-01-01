@@ -37,6 +37,10 @@ PAGES = {
         "zed-pkg privacy policy",
         "What we keep, and why.",
     ),
+    "eula": (
+        "zed-pkg end-user license agreement",
+        "The terms for using zed-pkg.",
+    ),
 }
 
 NAV_LINKS = (
