@@ -1,0 +1,109 @@
+---
+import MarketingPage from "../../layouts/MarketingPage.astro";
+---
+
+<MarketingPage
+  title="zed-pkg privacy policy"
+  description="What zpkg.net, app.zpkg.net and the zed-pkg registry store about people, why, for how long, and how to ask for its removal."
+  eyebrow="Privacy policy"
+  heading="What we keep, and why."
+  intro="This policy covers zpkg.net, app.zpkg.net and the public registry. Installing public packages needs no account. We do not sell personal data, show advertising or use analytics trackers."
+  canonicalPath="/privacy/"
+>
+  <section class="page-section">
+    <div class="wrap">
+      <h2>When you sign in</h2>
+      <p class="section-intro">
+        You can sign in with GitHub, and with Google, GitLab or Atlassian where
+        they are offered. We use what they tell us only to recognize you and
+        to show whose account it is.
+      </p>
+      <table class="decision-table">
+        <thead>
+          <tr><th>What we receive</th><th>What we keep</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Your name or user name there, and your permanent id</td>
+            <td>Both</td>
+            <td>To recognize you at the next sign-in</td>
+          </tr>
+          <tr>
+            <td>Your email address</td>
+            <td>Only a SHA-256 hash, and only if the service has verified the address</td>
+            <td>So that the same address leads to the same account</td>
+          </tr>
+          <tr>
+            <td>Access to your profile</td>
+            <td>Nothing. We use it once, during the sign-in</td>
+            <td>To read the details above</td>
+          </tr>
+          <tr>
+            <td>The organizations you own, only if you choose to show them</td>
+            <td>Their names and ids for an hour, and the one that proved a name you claimed</td>
+            <td>To check who may claim an organization name</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        We receive no passwords from these services. We do not use data from
+        Google for anything other than signing you in.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="wrap">
+      <h2>What else we store</h2>
+      <ul>
+        <li>The organizations you belong to, your role, and the domain that proved an organization's name.</li>
+        <li>Your access tokens and sessions, only as hashes. A session ends after 14 days.</li>
+        <li>A log of changes, such as publishing a version or claiming an organization, with the account that made them.</li>
+        <li>Packages you publish. Their files, description and repository address are public, and copies are kept elsewhere, such as in GitHub releases.</li>
+      </ul>
+      <p>
+        Names of members and who published a version are shown to the members
+        of that organization.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="wrap">
+      <h2>Cookies and technical data</h2>
+      <p>
+        app.zpkg.net sets two cookies, both needed to sign in: one for the ten
+        minutes a sign-in may take, and one that keeps you signed in. zpkg.net
+        remembers in your browser that you closed an announcement.
+      </p>
+      <p>
+        Our services run on Cloudflare, and zpkg.net on GitHub Pages. Both
+        process your IP address and technical details of each request to
+        deliver and protect the service. We use the address to limit how many
+        requests one visitor can make.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="wrap">
+      <h2>How long, and your choices</h2>
+      <p>
+        We keep account data for as long as the account exists. Daily backups
+        are kept for 90 days. You can revoke tokens and sign out at any time,
+        and remove zpkg's access in the settings of the service you sign in with.
+      </p>
+      <p>
+        To see, correct or delete your account data, <a href="https://github.com/zed-pkg/zed-infra/issues">ask the
+        registry operator</a>. Requests there are public, so please write only
+        your account name, and no private details. We may have to keep published
+        versions and the record of who owned an organization, because other
+        projects rely on them.
+      </p>
+      <p>
+        If this policy changes, the new version appears on this page. Last
+        changed on December 31, 2026.
+      </p>
+    </div>
+  </section>
+</MarketingPage>
