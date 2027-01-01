@@ -1,6 +1,7 @@
 // People manage their packages, orgs and tokens here. It is the `accounts`
 // Worker in zed-infra.
 export const SIGN_IN_URL = "https://app.zpkg.net/";
+export const PACKAGES_URL = "https://app.zpkg.net/packages";
 
 export const accountJourneys = [
   {
